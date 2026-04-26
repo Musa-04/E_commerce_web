@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop — ShopEasy</title>
+    <meta name="description" content="Browse our full collection of premium products.">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="shop.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo" onclick="window.location.href='../../index.html'">ShopEasy</div>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="#" class="active">Shop</a>
+            <a href="../orders/orders.html" id="navOrdersLink" style="display: none;">Orders 📦</a>
+            <a href="../cart/cart.html">Cart 🛒 <span id="cartBadge" class="cart-badge"></span></a>
+            <a href="../auth/login.html" id="navAuthLink">Login</a>
+        </nav>
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+        <input id="searchInput" type="text" placeholder="🔍  Search for products..." onkeyup="searchProducts(this.value)">
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters" id="filterContainer">
+        <button class="active" onclick="filterProducts('all', this)">All</button>
+        <button onclick="filterProducts('smartphones', this)">📱 Phones</button>
+        <button onclick="filterProducts('laptops', this)">💻 Laptops</button>
+        <button onclick="filterProducts('audio', this)">🎧 Audio</button>
+        <button onclick="filterProducts('watches', this)">⌚ Watches</button>
+        <button onclick="filterProducts('sneakers', this)">👟 Sneakers</button>
+        <button onclick="filterProducts('beauty', this)">💄 Beauty</button>
+        <button onclick="filterProducts('gaming', this)">🎮 Gaming</button>
+        <button onclick="filterProducts('home', this)">🏠 Home</button>
+    </div>
+
+    <!-- Product Count -->
+    <div class="product-count" id="productCount"></div>
+
+    <!-- PRODUCTS -->
+    <section id="productContainer" class="products"></section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 ShopEasy. Crafted with ❤️</p>
+        </div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="../../js/products.js"></script>
+    <script src="../../js/main.js"></script>
+</body>
+
+</html>

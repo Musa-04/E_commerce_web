@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart — ShopEasy</title>
+    <meta name="description" content="Review your cart items, adjust quantities, and proceed to checkout at ShopEasy.">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="cart.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo" onclick="window.location.href='../../index.html'">ShopEasy</div>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../shop/shop.html">Shop</a>
+            <a href="../orders/orders.html" id="navOrdersLink" style="display: none;">Orders 📦</a>
+            <a href="#" class="active">Cart 🛒 <span id="cartBadge" class="cart-badge"></span></a>
+            <a href="../auth/login.html" id="navAuthLink">Login</a>
+        </nav>
+    </header>
+
+    <h1 class="cart-page-title">Shopping Cart</h1>
+    <p class="cart-page-subtitle" id="cartSubtitle">Review your items and checkout when you're ready.</p>
+
+    <section id="cartContainer" class="cart"></section>
+
+    <div class="cart-total" id="cartTotalSection">
+        <div class="cart-total-box">
+            <span class="total-label">Order Total</span>
+            <span class="total-amount" id="total"></span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" onclick="handleCheckout()">
+            Proceed to Checkout
+        </button>
+
+        <!-- CHECKOUT FORM (Hidden by default) -->
+        <div id="checkoutForm" class="checkout-form" style="display: none;">
+            <h3>Shipping Details</h3>
+            <form onsubmit="placeOrder(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="checkoutName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" placeholder="Street layout/building" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>State / Province</label>
+                        <select required id="checkoutState" class="state-select">
+                            <option value="" disabled selected>Select a state...</option>
+                            <option value="AP">Andhra Pradesh</option>
+                            <option value="AR">Arunachal Pradesh</option>
+                            <option value="AS">Assam</option>
+                            <option value="BR">Bihar</option>
+                            <option value="CH">Chandigarh</option>
+                            <option value="CT">Chhattisgarh</option>
+                            <option value="DN">Dadra and Nagar Haveli and Daman & Diu</option>
+                            <option value="DL">Delhi</option>
+                            <option value="GA">Goa</option>
+                            <option value="GJ">Gujarat</option>
+                            <option value="HR">Haryana</option>
+                            <option value="HP">Himachal Pradesh</option>
+                            <option value="JK">Jammu and Kashmir</option>
+                            <option value="JH">Jharkhand</option>
+                            <option value="KA">Karnataka</option>
+                            <option value="KL">Kerala</option>
+                            <option value="LA">Ladakh</option>
+                            <option value="LD">Lakshadweep</option>
+                            <option value="MP">Madhya Pradesh</option>
+                            <option value="MH">Maharashtra</option>
+                            <option value="MN">Manipur</option>
+                            <option value="ML">Meghalaya</option>
+                            <option value="MZ">Mizoram</option>
+                            <option value="NL">Nagaland</option>
+                            <option value="OR">Odisha</option>
+                            <option value="PY">Puducherry</option>
+                            <option value="PB">Punjab</option>
+                            <option value="RJ">Rajasthan</option>
+                            <option value="SK">Sikkim</option>
+                            <option value="TN">Tamil Nadu</option>
+                            <option value="TG">Telangana</option>
+                            <option value="TR">Tripura</option>
+                            <option value="UP">Uttar Pradesh</option>
+                            <option value="UT">Uttarakhand</option>
+                            <option value="WB">West Bengal</option>
+                            <option value="AN">Andaman and Nicobar Islands</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>PIN Code / Zip</label>
+                    <input type="text" required pattern="[0-9]{5,6}" title="Please enter a valid 5 or 6 digit numerical PIN code">
+                </div>
+
+                <h3 style="margin-top: 24px;">Payment Method</h3>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="card" checked>
+                        <span>💳 Credit / Debit Card</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="upi">
+                        <span>📱 UPI / Wallet</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cod">
+                        <span>💵 Cash on Delivery</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="place-order-btn">Place Order Securely</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 ShopEasy. Crafted with ❤️</p>
+        </div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="../../js/products.js"></script>
+    <script src="../../js/main.js"></script>
+</body>
+
+</html>

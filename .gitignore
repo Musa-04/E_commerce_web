@@ -1,0 +1,30 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+npm-debug.log
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build and dependencies (if you add Node/npm later)
+node_modules/
+dist/
+build/
+.env
+.npm/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

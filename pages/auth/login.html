@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — ShopEasy</title>
+    <meta name="description" content="Login to your ShopEasy account.">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo" onclick="window.location.href='../../index.html'">ShopEasy</div>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../shop/shop.html">Shop</a>
+            <a href="../orders/orders.html" id="navOrdersLink" style="display: none;">Orders 📦</a>
+            <a href="../cart/cart.html">Cart 🛒 <span id="cartBadge" class="cart-badge"></span></a>
+            <a href="login.html" class="active" id="navAuthLink">Login</a>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to continue your shopping.</p>
+            
+            <div id="loginError" class="auth-error">Invalid email or password.</div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">Sign In</button>
+            </form>
+
+            <div class="auth-links">
+                Don't have an account? <a href="register.html">Sign up</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 ShopEasy. Crafted with ❤️</p>
+        </div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="../../js/main.js"></script>
+</body>
+
+</html>

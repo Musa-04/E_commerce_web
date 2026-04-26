@@ -1,0 +1,71 @@
+/* ========== SHOP PAGE SPECIFIC STYLES ========== */
+
+/* ========== SEARCH BOX ========== */
+.search-box {
+    display: flex;
+    justify-content: center;
+    padding: 30px 20px 15px;
+    animation: fadeInUp 0.5s ease;
+}
+
+.search-box input {
+    width: min(600px, 90%);
+    padding: 14px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    color: var(--text-primary);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-box input::placeholder { color: var(--text-muted); }
+
+.search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+    background: var(--bg-card-hover);
+}
+
+/* ========== FILTERS ========== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 15px 20px 25px;
+    animation: fadeInUp 0.5s ease 0.1s both;
+}
+
+.filters button {
+    padding: 10px 22px;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    transition: var(--transition);
+}
+
+.filters button:hover,
+.filters button.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+/* ========== PRODUCT COUNT ========== */
+.product-count { padding: 5px 0; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+    .filters { gap: 6px; }
+    .filters button { padding: 8px 14px; font-size: 12px; }
+}
