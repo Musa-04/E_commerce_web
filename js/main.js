@@ -155,6 +155,7 @@ async function fetchProducts() {
         displayProducts(products);
         displayFeatured(products);
         displayNewArrivals(products);
+        if (document.getElementById('wishlistContainer')) displayWishlist();
         return;
     }
 
@@ -166,6 +167,7 @@ async function fetchProducts() {
         displayProducts(products);
         displayFeatured(products);
         displayNewArrivals(products);
+        if (document.getElementById('wishlistContainer')) displayWishlist();
     } catch (err) {
         if (container) container.innerHTML = '<h2>Failed to load products. Please try again later.</h2>';
         if (featured) featured.innerHTML = '<h2>Failed to load products.</h2>';
@@ -192,19 +194,23 @@ function displayProducts(productList) {
     productList.forEach((p, index) => {
         const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
         const discount = p.discountPercentage ? `<span class="card-discount">${Math.round(p.discountPercentage)}% OFF</span>` : '';
+        const inWishlist = getWishlist().includes(p.id);
 
         const card = document.createElement('div');
         card.className = 'product-card';
         card.style.animationDelay = `${Math.min(index * 0.04, 1)}s`;
         card.innerHTML = `
             <div class="card-img-wrap">
+                <button class="wishlist-btn ${inWishlist ? 'active' : ''}" onclick="toggleWishlist(${p.id}, event)">
+                    ${inWishlist ? '❤️' : '🤍'}
+                </button>
                 <img src="${p.thumbnail}" alt="${p.title}" loading="lazy" />
                 ${discount ? `<div class="card-badge-discount">${discount}</div>` : ''}
             </div>
             <div class="card-info">
                 <h3 title="${p.title}">${p.title}</h3>
                 <p class="card-category">${p.category}</p>
-                <p class="card-price">$${p.price.toLocaleString()}</p>
+                <p class="card-price">₹${p.price.toLocaleString('en-IN')}</p>
                 <p class="card-rating"><span class="stars">${stars}</span> ${p.rating.toFixed(1)}</p>
                 <button onclick="addToCart(${p.id})">🛒 Add to Cart</button>
             </div>
@@ -226,17 +232,21 @@ function displayFeatured(productList) {
 
     featured.forEach((p, index) => {
         const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+        const inWishlist = getWishlist().includes(p.id);
         const card = document.createElement('div');
         card.className = 'product-card';
         card.style.animationDelay = `${index * 0.1}s`;
         card.innerHTML = `
             <div class="card-img-wrap">
+                <button class="wishlist-btn ${inWishlist ? 'active' : ''}" onclick="toggleWishlist(${p.id}, event)">
+                    ${inWishlist ? '❤️' : '🤍'}
+                </button>
                 <img src="${p.thumbnail}" alt="${p.title}" loading="lazy" />
             </div>
             <div class="card-info">
                 <h3 title="${p.title}">${p.title}</h3>
                 <p class="card-category">${p.category}</p>
-                <p class="card-price">$${p.price.toLocaleString()}</p>
+                <p class="card-price">₹${p.price.toLocaleString('en-IN')}</p>
                 <p class="card-rating"><span class="stars">${stars}</span> ${p.rating.toFixed(1)}</p>
                 <button onclick="addToCart(${p.id})">🛒 Add to Cart</button>
             </div>
@@ -257,18 +267,22 @@ function displayNewArrivals(productList) {
 
     arrivals.forEach((p, index) => {
         const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+        const inWishlist = getWishlist().includes(p.id);
         const card = document.createElement('div');
         card.className = 'product-card';
         card.style.animationDelay = `${index * 0.1}s`;
         card.innerHTML = `
             <div class="card-img-wrap">
+                <button class="wishlist-btn ${inWishlist ? 'active' : ''}" onclick="toggleWishlist(${p.id}, event)">
+                    ${inWishlist ? '❤️' : '🤍'}
+                </button>
                 <img src="${p.thumbnail}" alt="${p.title}" loading="lazy" />
                 <div class="card-badge-discount"><span class="card-new-badge">NEW</span></div>
             </div>
             <div class="card-info">
                 <h3 title="${p.title}">${p.title}</h3>
                 <p class="card-category">${p.category}</p>
-                <p class="card-price">$${p.price.toLocaleString()}</p>
+                <p class="card-price">₹${p.price.toLocaleString('en-IN')}</p>
                 <p class="card-rating"><span class="stars">${stars}</span> ${p.rating.toFixed(1)}</p>
                 <button onclick="addToCart(${p.id})">🛒 Add to Cart</button>
             </div>
@@ -441,7 +455,7 @@ function displayCart() {
             <img src="${item.image}" alt="${item.name}">
             <div class="cart-item-info">
                 <h3>${item.name}</h3>
-                <span class="item-price">$${(item.price * item.quantity).toLocaleString()}</span>
+                <span class="item-price">₹${(item.price * item.quantity).toLocaleString('en-IN')}</span>
                 <div class="qty-controls">
                     <button onclick="decreaseQty(${item.id})">−</button>
                     <span>${item.quantity}</span>
@@ -452,7 +466,7 @@ function displayCart() {
         container.appendChild(el);
     });
 
-    if (totalEl) totalEl.innerText = '$' + total.toLocaleString();
+    if (totalEl) totalEl.innerText = '₹' + total.toLocaleString('en-IN');
 }
 
 /* ==================== CART ACTIONS ==================== */
@@ -482,6 +496,111 @@ function removeItem(id) {
     saveCart(cart);
     displayCart();
     if (item) showToast(`${item.name} removed from cart`, 'info');
+}
+
+/* ==================== WISHLIST ACTIONS ==================== */
+function getWishlist() {
+    return JSON.parse(localStorage.getItem('wishlist')) || [];
+}
+
+function updateWishlistBadge() {
+    const badges = document.querySelectorAll('#wishlistBadge');
+    const wishlist = getWishlist();
+    const count = wishlist.length;
+    badges.forEach(badge => {
+        if (count > 0) {
+            badge.textContent = count;
+            badge.style.display = 'inline-flex';
+            badge.style.background = 'var(--danger)';
+            badge.style.color = 'white';
+            badge.style.fontSize = '11px';
+            badge.style.fontWeight = '700';
+            badge.style.padding = '1px 7px';
+            badge.style.borderRadius = '20px';
+            badge.style.marginLeft = '4px';
+            badge.style.minWidth = '18px';
+            badge.style.justifyContent = 'center';
+        } else {
+            badge.textContent = '';
+            badge.style.display = 'none';
+        }
+    });
+}
+
+function toggleWishlist(id, event) {
+    if(event) event.stopPropagation(); 
+    let wishlist = getWishlist();
+    const btn = event.currentTarget;
+    if(wishlist.includes(id)) {
+        wishlist = wishlist.filter(item => item !== id);
+        btn.innerHTML = '🤍';
+        btn.classList.remove('active');
+        showToast('Removed from wishlist', 'info');
+    } else {
+        wishlist.push(id);
+        btn.innerHTML = '❤️';
+        btn.classList.add('active');
+        showToast('❤️ Added to wishlist', 'success');
+    }
+    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+    updateWishlistBadge();
+    
+    if (document.getElementById('wishlistContainer') && window.location.href.includes('wishlist.html')) {
+        displayWishlist(); // If on wishlist page, redraw to remove item
+    }
+}
+
+function displayWishlist() {
+    const container = document.getElementById('wishlistContainer');
+    if (!container) return;
+    
+    const wishlistIds = getWishlist();
+    container.innerHTML = '';
+    
+    if (wishlistIds.length === 0) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 80px 20px; grid-column: 1 / -1;">
+                <div style="font-size: 64px; margin-bottom: 20px;">❤️</div>
+                <h2 style="color: var(--text-secondary); font-weight: 500; margin-bottom: 10px;">Your wishlist is empty</h2>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Save items you like to view them later.</p>
+                <a href="../shop/shop.html" style="
+                    display: inline-block;
+                    padding: 14px 32px;
+                    background: var(--gradient-primary);
+                    color: white;
+                    text-decoration: none;
+                    border-radius: var(--radius-xl);
+                    font-weight: 600;
+                    font-size: 14px;
+                ">Start Shopping →</a>
+            </div>`;
+        return;
+    }
+    
+    const wishlistedProducts = products.filter(p => wishlistIds.includes(p.id));
+    wishlistedProducts.forEach((p, index) => {
+        const discount = p.discountPercentage ? `<span class="card-discount">${Math.round(p.discountPercentage)}% OFF</span>` : '';
+        const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+        
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.style.animationDelay = `${Math.min(index * 0.04, 1)}s`;
+        card.innerHTML = `
+            <div class="card-img-wrap">
+                <button class="wishlist-btn active" onclick="toggleWishlist(${p.id}, event)">❤️</button>
+                <img src="${p.thumbnail}" alt="${p.title}" loading="lazy" />
+                ${discount ? `<div class="card-badge-discount">${discount}</div>` : ''}
+            </div>
+            <div class="card-info">
+                <h3 title="${p.title}">${p.title}</h3>
+                <p class="card-category">${p.category}</p>
+                <p class="card-price">₹${p.price.toLocaleString('en-IN')}</p>
+                <p class="card-rating"><span class="stars">${stars}</span> ${p.rating.toFixed(1)}</p>
+                <button onclick="addToCart(${p.id})">🛒 Add to Cart</button>
+            </div>
+        `;
+        container.appendChild(card);
+    });
 }
 
 /* ==================== AUTHENTICATION ==================== */
@@ -597,8 +716,13 @@ function placeOrder(e) {
         date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
         items: cart,
         total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
-        status: 'Processing'
+        status: 'Processing',
+        customerName: document.getElementById('checkoutName') ? document.getElementById('checkoutName').value : user.name,
+        customerEmail: user.email
     };
+    
+    // Store recent order total for home page real-time toast
+    localStorage.setItem('recentOrderTotal', newOrder.total);
     
     let userOrders = JSON.parse(localStorage.getItem(`orders_${user.email}`)) || [];
     userOrders.push(newOrder);
@@ -662,12 +786,17 @@ function displayOrders() {
                     <img src="${item.image}" alt="${item.name}">
                     <div class="order-item-info">
                         <div class="order-item-title">${item.name}</div>
-                        <div class="order-item-qty">Qty: ${item.quantity}  ×  $${item.price.toLocaleString()}</div>
+                        <div class="order-item-qty">Qty: ${item.quantity}  ×  ₹${item.price.toLocaleString('en-IN')}</div>
                     </div>
-                    <div class="order-item-price">$${(item.price * item.quantity).toLocaleString()}</div>
+                    <div class="order-item-price">₹${(item.price * item.quantity).toLocaleString('en-IN')}</div>
                 </div>
             `;
         });
+        
+        let returnBtnHtml = '';
+        if (order.status !== 'Returned' && order.status !== 'Return Requested') {
+            returnBtnHtml = `<button onclick="openReturnModal('${order.id}')" style="padding: 6px 14px; border: 1px solid var(--border-color); background: transparent; color: var(--text-primary); border-radius: var(--radius-sm); cursor: pointer; font-size: 13px; transition: 0.3s;" onmouseover="this.style.borderColor='var(--danger)'; this.style.color='var(--danger)';" onmouseout="this.style.borderColor='var(--border-color)'; this.style.color='var(--text-primary)';">Return Order</button>`;
+        }
         
         const card = document.createElement('div');
         card.className = 'order-card';
@@ -678,13 +807,14 @@ function displayOrders() {
                     <div class="order-id">${order.id}</div>
                     <div class="order-date">Placed on ${order.date}</div>
                 </div>
-                <div class="order-status">${order.status}</div>
+                <div class="order-status" style="color: ${order.status === 'Return Requested' ? 'var(--danger)' : 'var(--accent)'}">${order.status}</div>
             </div>
             <div class="order-items">
                 ${itemsHtml}
             </div>
-            <div class="order-footer">
-                <div class="order-total">Order Total: $${order.total.toLocaleString()}</div>
+            <div class="order-footer" style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="order-total">Order Total: ₹${order.total.toLocaleString('en-IN')}</div>
+                ${returnBtnHtml}
             </div>
         `;
         container.appendChild(card);
@@ -700,6 +830,125 @@ function goToShop() {
 fetchProducts();
 displayCart();
 updateCartBadge();
+updateWishlistBadge();
 initSlider();
 initCategoryCarousel();
 checkAuthStatus();
+
+// Home page & Real-time notifications
+setTimeout(() => {
+    // 1. Order Received Notification (Home Page)
+    const recentOrder = localStorage.getItem('recentOrderTotal');
+    if (recentOrder && (window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/'))) {
+        const rupees = parseFloat(recentOrder).toLocaleString('en-IN');
+        showToast(`We have received your order of ₹${rupees}`, 'success');
+        localStorage.removeItem('recentOrderTotal');
+    }
+
+    // 2. Admin Order Shipped Notification
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (currentUser) {
+        const notifKey = 'adminNotification_' + currentUser.email;
+        const shippedNotif = localStorage.getItem(notifKey);
+        if (shippedNotif) {
+            showToast(shippedNotif, 'info');
+            localStorage.removeItem(notifKey);
+        }
+    }
+}, 1000);
+
+/* ==================== SUPPORT CHATBOT ==================== */
+function toggleChatbot() {
+    const panel = document.getElementById('chatbotPanel');
+    if (panel) {
+        panel.classList.toggle('active');
+        if (panel.classList.contains('active')) {
+            setTimeout(() => document.getElementById('chatbotInput').focus(), 300);
+        }
+    }
+}
+
+function handleChatKeyPress(e) {
+    if (e.key === 'Enter') {
+        sendChatMessage();
+    }
+}
+
+function sendChatMessage() {
+    const input = document.getElementById('chatbotInput');
+    const msg = input.value.trim();
+    if(!msg) return;
+    
+    const messagesEl = document.getElementById('chatbotMessages');
+    
+    // Create User Message
+    const userMsg = document.createElement('div');
+    userMsg.className = 'user-msg';
+    userMsg.innerText = msg;
+    messagesEl.appendChild(userMsg);
+    
+    input.value = '';
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    
+    // Analyze Input against External botBrain logic (from faqs.js)
+    const lowerMsg = msg.toLowerCase();
+    let reply = "I'm sorry, I'm not entirely sure about that. Could you please check our FAQ page or email support at fazaldesai@gmail.com?";
+    
+    if (typeof botBrain !== 'undefined') {
+        for (let i = 0; i < botBrain.length; i++) {
+            const entry = botBrain[i];
+            const isMatch = entry.keywords.some(kw => lowerMsg.includes(kw));
+            if (isMatch) {
+                reply = entry.answer;
+                break;
+            }
+        }
+    }
+    
+    // Simulated Bot Typing Delay
+    setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'bot-msg';
+        botMsg.innerText = reply;
+        messagesEl.appendChild(botMsg);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+    }, 600);
+}
+
+/* ==================== RETURN ORDER LOGIC ==================== */
+function openReturnModal(orderId) {
+    const modal = document.getElementById('returnModal');
+    if(modal) {
+        document.getElementById('returnOrderId').value = orderId;
+        modal.style.display = 'flex';
+    } else {
+        showToast('Unable to open return form.', 'error');
+    }
+}
+
+function closeReturnModal() {
+    const modal = document.getElementById('returnModal');
+    if(modal) {
+        modal.style.display = 'none';
+        document.getElementById('returnReason').value = 'defective';
+        document.getElementById('returnComment').value = '';
+    }
+}
+
+function submitReturn() {
+    const orderId = document.getElementById('returnOrderId').value;
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    let userOrders = JSON.parse(localStorage.getItem(`orders_${user.email}`)) || [];
+    
+    const index = userOrders.findIndex(o => o.id === orderId);
+    if(index !== -1) {
+        userOrders[index].status = 'Return Requested';
+        userOrders[index].returnReason = document.getElementById('returnReason').value;
+        userOrders[index].returnComment = document.getElementById('returnComment').value;
+        localStorage.setItem(`orders_${user.email}`, JSON.stringify(userOrders));
+        
+        showToast('Your return request has been submitted!', 'info');
+        closeReturnModal();
+        displayOrders(); // Refresh the Orders UI
+    }
+}

@@ -19,6 +19,7 @@
             <a href="#" class="active">Home</a>
             <a href="pages/shop/shop.html">Shop</a>
             <a href="pages/orders/orders.html" id="navOrdersLink" style="display: none;">Orders 📦</a>
+            <a href="pages/wishlist/wishlist.html">Wishlist ❤️ <span id="wishlistBadge" class="cart-badge"></span></a>
             <a href="pages/cart/cart.html">Cart 🛒 <span id="cartBadge" class="cart-badge"></span></a>
             <a href="pages/auth/login.html" id="navAuthLink">Login</a>
         </nav>
@@ -82,7 +83,7 @@
             </div>
             <div>
                 <h4>Contact</h4>
-                <a href="#">fazaldesai@gmai.com</a>
+                <a href="#">fazaldesai@gmail.com</a>
                 <a href="#">Instagram</a>
             </div>
         </div>
@@ -91,9 +92,28 @@
         </div>
     </footer>
 
+    <!-- Chatbot Feature -->
+    <div id="chatbot" class="chatbot-wrapper">
+        <button class="chatbot-toggle" onclick="toggleChatbot()">💬</button>
+        <div class="chatbot-panel" id="chatbotPanel">
+            <div class="chatbot-header">
+                <h3>ShopEasy Support</h3>
+                <button onclick="toggleChatbot()">✖</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="bot-msg">Hi there! 👋 I am your automated assistant. Feel free to ask me questions about orders, shipping, or our policies!</div>
+            </div>
+            <div class="chatbot-input-area">
+                <input type="text" id="chatbotInput" placeholder="Type your message..." onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendChatMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="js/products.js"></script>
+    <script src="faqs.js"></script>
     <script src="js/main.js"></script>
 </body>
 

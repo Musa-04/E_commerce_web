@@ -17,12 +17,32 @@
     </header>
 
     <div class="admin-container">
-        <div class="admin-sidebar">
-            <a href="#" class="active">Add Product</a>
-            <a href="#adminInventory">Manage Inventory</a>
+        <div class="admin-sidebar" id="adminSidebar">
+            <a href="#" class="active" onclick="switchAdminTab('dashboard', event)">📊 Dashboard</a>
+            <a href="#" onclick="switchAdminTab('products', event)">📦 Manage Products</a>
+            <a href="#" onclick="switchAdminTab('orders', event)">📜 View Orders</a>
+            <a href="#" onclick="switchAdminTab('customers', event)">👥 Customers</a>
+        </div>
+
+        <div class="admin-main" id="dashboardTab">
+            <h2>Analytics Overview</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>Total Revenue</h3>
+                    <p id="metricRevenue">₹0</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Total Orders</h3>
+                    <p id="metricOrders">0</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Registered Customers</h3>
+                    <p id="metricCustomers">0</p>
+                </div>
+            </div>
         </div>
         
-        <div class="admin-main">
+        <div class="admin-main" id="productsTab" style="display: none;">
             <h2>Add New Product</h2>
             <form id="addProductForm" onsubmit="handleAddProduct(event)">
                 <div class="form-row">
@@ -47,8 +67,8 @@
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Price ($)</label>
-                        <input type="number" id="prodPrice" required placeholder="349.99" step="0.01">
+                        <label>Price (₹)</label>
+                        <input type="number" id="prodPrice" required placeholder="3499" step="1">
                     </div>
                     <div class="form-group">
                         <label>Image URL</label>
@@ -66,6 +86,18 @@
             
             <h2 style="margin-top: 60px;">Recently Added by Admin</h2>
             <div id="adminInventory" class="inventory-grid"></div>
+        </div>
+
+        <div class="admin-main" id="ordersTab" style="display: none;">
+            <h2>Customer Orders</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Review and process incoming orders.</p>
+            <div id="adminOrdersGrid" class="inventory-grid"></div>
+        </div>
+
+        <div class="admin-main" id="customersTab" style="display: none;">
+            <h2>Registered Customers</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Overview of everyone signed up to ShopEasy.</p>
+            <div id="adminCustomersGrid" class="inventory-grid"></div>
         </div>
     </div>
 

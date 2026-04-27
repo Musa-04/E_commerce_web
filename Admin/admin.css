@@ -10,27 +10,44 @@
 
 .admin-sidebar {
     width: 250px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: 20px 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+    position: sticky;
+    top: 100px;
     height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .admin-sidebar a {
-    display: block;
-    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     color: var(--text-secondary);
     text-decoration: none;
     font-weight: 600;
+    font-size: 15px;
+    border-radius: var(--radius-lg);
     transition: var(--transition);
 }
 
-.admin-sidebar a:hover,
+.admin-sidebar a:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+    transform: translateX(4px);
+}
+
 .admin-sidebar a.active {
-    background: rgba(108, 92, 231, 0.1);
-    color: var(--accent);
-    border-left: 3px solid var(--accent);
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
 }
 
 .admin-main {
@@ -47,6 +64,42 @@
     margin-bottom: 24px;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 16px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 30px 20px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(108, 92, 231, 0.1);
+}
+
+.metric-card h3 {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.metric-card p {
+    color: var(--text-primary);
+    font-size: 36px;
+    font-weight: 800;
 }
 
 .form-row {
@@ -180,8 +233,20 @@
 
 @media (max-width: 768px) {
     .admin-container { flex-direction: column; }
-    .admin-sidebar { width: 100%; display: flex; overflow-x: auto; padding: 10px; }
-    .admin-sidebar a { border-left: none; border-bottom: 3px solid transparent; }
-    .admin-sidebar a.active { border-bottom-color: var(--accent); }
+    .admin-sidebar { 
+        width: 100%; 
+        flex-direction: row; 
+        overflow-x: auto; 
+        padding: 5px; 
+        gap: 12px;
+        position: static;
+    }
+    .admin-sidebar a { 
+        white-space: nowrap; 
+        flex-shrink: 0;
+    }
+    .admin-sidebar a:hover {
+        transform: none;
+    }
     .form-row { grid-template-columns: 1fr; gap: 0px; }
 }

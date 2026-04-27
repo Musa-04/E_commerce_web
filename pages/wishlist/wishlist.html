@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Wishlist — ShopEasy</title>
+    <meta name="description" content="View your saved items that you added to your wishlist on ShopEasy.">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo" onclick="window.location.href='../../index.html'">ShopEasy</div>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../shop/shop.html">Shop</a>
+            <a href="../orders/orders.html" id="navOrdersLink" style="display: none;">Orders 📦</a>
+            <a href="#" class="active">Wishlist ❤️ <span id="wishlistBadge" class="cart-badge"></span></a>
+            <a href="../cart/cart.html">Cart 🛒 <span id="cartBadge" class="cart-badge"></span></a>
+            <a href="../auth/login.html" id="navAuthLink">Login</a>
+        </nav>
+    </header>
+
+    <div style="padding: 60px 40px 20px;">
+        <h1 style="font-size: 32px; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px;">My Wishlist</h1>
+        <p style="color: var(--text-secondary); font-size: 16px;">Products you've saved for later.</p>
+    </div>
+
+    <!-- WISHLIST PRODUCTS WILL RENDER HERE -->
+    <section id="wishlistContainer" class="products"></section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 ShopEasy. Crafted with ❤️</p>
+        </div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="../../js/products.js"></script>
+    <script src="../../js/main.js"></script>
+</body>
+
+</html>
